@@ -99,20 +99,52 @@
             return;
         }
 
-        let html = '<table class="scores-table"><thead><tr><th>Rank</th><th>Name</th><th>Home Runs</th></tr></thead><tbody>';
-        
+        // Reset container and build the table using DOM APIs so that
+        // leaderboard names (sourced from a shared Firebase collection)
+        // are inserted as text and can never execute as HTML.
+        container.innerHTML = '';
+
+        const table = document.createElement('table');
+        table.className = 'scores-table';
+
+        const thead = document.createElement('thead');
+        const headerRow = document.createElement('tr');
+        ['Rank', 'Name', 'Home Runs'].forEach(label => {
+            const th = document.createElement('th');
+            th.textContent = label;
+            headerRow.appendChild(th);
+        });
+        thead.appendChild(headerRow);
+        table.appendChild(thead);
+
+        const tbody = document.createElement('tbody');
         this.scores.forEach((entry, index) => {
             const rank = index + 1;
             const medal = rank === 1 ? '🥇' : rank === 2 ? '🥈' : rank === 3 ? '🥉' : '';
-            html += `<tr class="rank-${rank}">`;
-            html += `<td>${medal} ${rank}</td>`;
-            html += `<td>${entry.name}</td>`;
-            html += `<td>${entry.score}</td>`;
-            html += `</tr>`;
+
+            const row = document.createElement('tr');
+            row.className = `rank-${rank}`;
+
+            const rankCell = document.createElement('td');
+            rankCell.textContent = medal ? `${medal} ${rank}` : `${rank}`;
+            row.appendChild(rankCell);
+
+            const nameCell = document.createElement('td');
+            nameCell.textContent = entry.name;
+            row.appendChild(nameCell);
+
+            const scoreCell = document.createElement('td');
+            scoreCell.textContent = entry.score;
+            row.appendChild(scoreCell);
+
+            tbody.appendChild(row);
         });
-        
-        html += '</tbody></table>';
-        html += '<p class="scores-footer">🌐 Global Leaderboard</p>';
-        container.innerHTML = html;
+        table.appendChild(tbody);
+        container.appendChild(table);
+
+        const footer = document.createElement('p');
+        footer.className = 'scores-footer';
+        footer.textContent = '🌐 Global Leaderboard';
+        container.appendChild(footer);
     }
 }
