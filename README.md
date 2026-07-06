@@ -12,14 +12,14 @@ A retro-styled browser-based baseball batting game inspired by classic early 200
 4. **Click**, tap, or press **SPACE** to swing at the perfect moment!
 5. Time your swing when the ball reaches the strike zone (green flash)
 6. All successful hits are HOME RUNS! 💥
-7. **Miss one pitch and you're OUT!** ❌
+7. **Three strikes and you're OUT!** ❌
 
 ## 🎯 Game Features
 
 - **Variable Pitch Speed**: Each pitch has slightly different speed (70-130% variation)
 - **Timing-Based Gameplay**: Perfect timing gives you a "PERFECT!" home run
-- **One Strike Rule**: Miss a single pitch and the game ends
-- **High Score System**: Top 100 leaderboard with 8-letter names
+- **Three Strike Rule**: Miss (or take) three pitches and the game ends
+- **Global High Score System**: Top 100 Firebase leaderboard with 8-letter names
 - **Retro Styling**: Early 2000s golden/orange button aesthetic
 - **Particle Effects**: Satisfying visual feedback on hits
 - **Responsive Design**: Works on desktop and mobile
@@ -34,9 +34,9 @@ A retro-styled browser-based baseball batting game inspired by classic early 200
 ## 🏆 High Scores
 
 - Tracks top 100 players
-- Persistent storage using localStorage
+- Persistent storage using Firebase Firestore
 - 8-character name limit (classic arcade style)
-- Accessible to all players on the same browser
+- Global leaderboard shared across all players and devices
 
 ## 🕹️ Controls
 
@@ -71,7 +71,7 @@ Simply open `index.html` in any modern web browser. No installation or build pro
 - CSS3 (with animations and gradients)
 - Vanilla JavaScript (ES6 classes)
 - Canvas API for rendering
-- localStorage for high score persistence
+- Firebase Firestore for global high score persistence
 
 ## 🎨 Early 2000s Style
 
@@ -85,7 +85,7 @@ Simply open `index.html` in any modern web browser. No installation or build pro
 
 1. Watch the green strike zone flash - that's your timing window!
 2. Perfect timing (when the ball is centered) gives bonus visual feedback
-3. Stay focused - one miss ends your run!
+3. Stay focused - three strikes end your run!
 4. Each pitch speed varies, so adapt your timing
 5. Practice makes perfect!
 

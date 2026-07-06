@@ -7,10 +7,8 @@
 
 class Game {
     constructor() {
-        console.log('Game constructor started');
         this.canvas = document.getElementById('gameCanvas');
-        console.log('Canvas element:', this.canvas);
-        
+
         this.state = GameStates.MENU;
         this.score = 0;
         this.consecutiveHits = 0;
@@ -27,13 +25,11 @@ class Game {
         this.swingAnimation = 0;
         this.nextPitchDelay = 0;
         
-        console.log('About to setup UI');
         this.setupUI();
         this.updateHighScoreDisplay();
-        
+
         // Ensure the initial screen is shown
         this.updateUI();
-        console.log('Game constructor completed');
     }
 
     setupUI() {
@@ -53,13 +49,11 @@ class Game {
 
         // Menu buttons
         startBtn.addEventListener('click', () => {
-            console.log('Start button clicked!');
             this.startGame();
         });
 
         if (scoresBtn) {
             scoresBtn.addEventListener('click', () => {
-                console.log('Scores button clicked!');
                 this.showHighScores();
             });
         }
@@ -101,14 +95,11 @@ class Game {
     }
 
     setState(newState) {
-        console.log('setState called:', this.state, '->', newState);
         this.state = newState;
         this.updateUI();
     }
 
     updateUI() {
-        console.log('updateUI called with state:', this.state);
-        
         // Hide all screens
         document.querySelectorAll('.screen').forEach(s => s.classList.add('hidden'));
         
@@ -121,24 +112,19 @@ class Game {
             };
             
             const screenId = screenMap[this.state];
-            console.log('Showing screen:', screenId);
-            
+
             if (screenId) {
                 const screenElement = document.getElementById(screenId);
                 if (screenElement) {
                     screenElement.classList.remove('hidden');
-                    console.log('Screen element found and shown:', screenId);
                 } else {
                     console.error('Screen element not found:', screenId);
                 }
             }
-        } else {
-            console.log('Game is playing - no overlay screen shown');
         }
     }
 
     startGame() {
-        console.log('startGame called');
         this.score = 0;
         this.consecutiveHits = 0;
         this.strikes = 0;
@@ -222,8 +208,8 @@ class Game {
         document.getElementById('score').textContent = `Home Runs: ${this.score} | Strikes: ${this.strikes}/3`;
     }
 
-    updateHighScoreDisplay() {
-        const highScore = this.highScoreManager.getHighScore();
+    async updateHighScoreDisplay() {
+        const highScore = await this.highScoreManager.getHighScore();
         document.getElementById('highScore').textContent = `High Score: ${highScore}`;
     }
 
@@ -250,7 +236,6 @@ class Game {
     }
 
     async showHighScores() {
-        console.log('showHighScores called');
         this.setState(GameStates.HIGH_SCORES);
         await this.highScoreManager.displayScores('scoresList');
     }
@@ -316,32 +301,7 @@ class Game {
 // Global reference to game instance
 let gameInstance = null;
 
-// Global functions for inline onclick testing
-window.testStartGame = function() {
-    console.log('testStartGame called');
-    if (gameInstance) {
-        gameInstance.startGame();
-    } else {
-        console.error('Game instance not available');
-    }
-};
-
-window.testShowHighScores = function() {
-    console.log('testShowHighScores called');
-    if (gameInstance) {
-        gameInstance.showHighScores();
-    } else {
-        console.error('Game instance not available');
-    }
-};
-
 // Start the game when DOM is ready
 document.addEventListener('DOMContentLoaded', () => {
-    console.log('DOM Content Loaded, creating game...');
     gameInstance = new Game();
-});
-
-// Backup: also listen for window load
-window.addEventListener('load', () => {
-    console.log('Window load event fired');
 });
